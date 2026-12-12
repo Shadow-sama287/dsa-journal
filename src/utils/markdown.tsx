@@ -128,7 +128,7 @@ function formatInline(text: string): React.ReactNode {
       parts.push(
         <code
           key={`c-${keyIndex++}`}
-          className="px-1 py-0.2 bg-zinc-150 dark:bg-zinc-800 border border-zinc-250 dark:border-zinc-700 text-zinc-900 dark:text-zinc-200 font-mono text-[11px] rounded-none"
+          className="px-1 py-0.5 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-200 font-mono text-[11px] rounded-none"
         >
           {codeMatch[1]}
         </code>
@@ -254,7 +254,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
           <button
             type="button"
             onClick={() => insertSyntax('**', '**', 'bold')}
-            className="px-2 py-0.5 text-xs font-mono rounded-none border border-zinc-250 dark:border-zinc-750 bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-950 dark:hover:text-zinc-100 flex items-center gap-1 transition cursor-pointer"
+            className="px-2 py-0.5 text-xs font-mono rounded-none border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-950 dark:hover:text-zinc-100 flex items-center gap-1 transition cursor-pointer"
             title="Bold (**text**)"
           >
             <Bold className="w-3 h-3" />
@@ -264,7 +264,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
           <button
             type="button"
             onClick={() => insertSyntax('*', '*', 'italic')}
-            className="px-2 py-0.5 text-xs font-mono rounded-none border border-zinc-250 dark:border-zinc-750 bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-950 dark:hover:text-zinc-100 flex items-center gap-1 transition cursor-pointer"
+            className="px-2 py-0.5 text-xs font-mono rounded-none border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-950 dark:hover:text-zinc-100 flex items-center gap-1 transition cursor-pointer"
             title="Italic (*text*)"
           >
             <Italic className="w-3 h-3" />
@@ -274,14 +274,14 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
           <button
             type="button"
             onClick={insertBulletList}
-            className="px-2 py-0.5 text-xs font-mono rounded-none border border-zinc-250 dark:border-zinc-750 bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-950 dark:hover:text-zinc-100 flex items-center gap-1 transition cursor-pointer"
+            className="px-2 py-0.5 text-xs font-mono rounded-none border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-950 dark:hover:text-zinc-100 flex items-center gap-1 transition cursor-pointer"
             title="Bullet List (- item)"
           >
             <List className="w-3 h-3" />
             <span className="text-[11px]">Bullet list</span>
           </button>
 
-          <div className="h-3.5 w-px bg-zinc-200 dark:border-zinc-800 mx-0.5 hidden xs:block" />
+          <div className="h-3.5 w-px bg-zinc-200 dark:bg-zinc-800 mx-0.5 hidden sm:block" />
 
           <button
             type="button"
@@ -303,7 +303,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
         </div>
 
         {/* Mode Toggle Button: Edit vs Live Preview */}
-        <div className="flex items-center border border-zinc-250 dark:border-zinc-750 bg-zinc-100 dark:bg-zinc-950 p-0.5 rounded-none">
+        <div className="flex items-center border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-950 p-0.5 rounded-none">
           <button
             type="button"
             onClick={() => setMode('edit')}

@@ -99,7 +99,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
   const getHeatmapColor = (count: number, isSelected: boolean) => {
     let base = '';
     if (count === 0) {
-      base = 'bg-zinc-150 dark:bg-zinc-850 hover:bg-zinc-200 dark:hover:bg-zinc-800';
+      base = 'bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700';
     } else if (count === 1) {
       base = 'bg-emerald-300 dark:bg-emerald-900';
     } else if (count === 2) {
@@ -205,7 +205,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
         <div className="flex items-center justify-between text-[10px] text-zinc-400 pt-1 border-t border-zinc-100 dark:border-zinc-800 font-mono">
           <span>Less</span>
           <div className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-none bg-zinc-150 dark:bg-zinc-850" />
+            <span className="w-2.5 h-2.5 rounded-none bg-zinc-100 dark:bg-zinc-800/80" />
             <span className="w-2.5 h-2.5 rounded-none bg-emerald-300 dark:bg-emerald-900" />
             <span className="w-2.5 h-2.5 rounded-none bg-emerald-400 dark:bg-emerald-700" />
             <span className="w-2.5 h-2.5 rounded-none bg-emerald-500 dark:bg-emerald-500" />

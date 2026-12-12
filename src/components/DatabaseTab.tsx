@@ -151,7 +151,7 @@ export const DatabaseTab: React.FC<DatabaseTabProps> = ({
             className={`px-2 py-0.5 rounded-none text-xs font-mono transition border ${
               selectedTag === 'All'
                 ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 border-zinc-900 dark:border-zinc-100 font-bold'
-                : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-850'
+                : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
             }`}
           >
             All Tags
@@ -185,7 +185,7 @@ export const DatabaseTab: React.FC<DatabaseTabProps> = ({
                 className={`px-2 py-0.5 rounded-none border text-[11px] font-mono transition ${
                   selectedDifficulty === diff
                     ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 border-zinc-900 dark:border-zinc-100 font-bold'
-                    : 'border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-850'
+                    : 'border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                 }`}
               >
                 {diff}
@@ -257,7 +257,7 @@ export const DatabaseTab: React.FC<DatabaseTabProps> = ({
                         {item.problem.tags.map(tag => (
                           <span
                             key={tag}
-                            className={`text-[9px] font-mono px-1.5 py-0.2 rounded-none border ${getTagClasses(tag)}`}
+                            className={`text-[9px] font-mono px-1.5 py-0.5 rounded-none border ${getTagClasses(tag)}`}
                           >
                             {tag}
                           </span>

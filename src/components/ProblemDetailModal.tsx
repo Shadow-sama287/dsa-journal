@@ -66,7 +66,7 @@ export const ProblemDetailModal: React.FC<ProblemDetailModalProps> = ({
   const getFormattedUrl = (url?: string) => {
     if (!url) return '';
     const trimmed = url.trim();
-    if (!trimmed) return '';
+    if (!trimmed || /^(javascript|data|vbscript):/i.test(trimmed)) return '';
     return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
   };
 
@@ -148,7 +148,7 @@ export const ProblemDetailModal: React.FC<ProblemDetailModalProps> = ({
                       {problem.tags.map(tag => (
                         <span
                           key={tag}
-                          className={`text-[9px] font-mono px-1.5 py-0.2 rounded-none border ${getTagClasses(
+                          className={`text-[9px] font-mono px-1.5 py-0.5 rounded-none border ${getTagClasses(
                             tag
                           )}`}
                         >
@@ -158,12 +158,12 @@ export const ProblemDetailModal: React.FC<ProblemDetailModalProps> = ({
                     </div>
                   )}
 
-                  {problem.leetcodeUrl && (
+                  {problem.leetcodeUrl && getFormattedUrl(problem.leetcodeUrl) && (
                     <a
                       href={getFormattedUrl(problem.leetcodeUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none border border-zinc-250 dark:border-zinc-750 bg-zinc-50 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200 text-xs font-mono font-medium hover:border-zinc-900 dark:hover:border-zinc-100 hover:text-zinc-950 dark:hover:text-white transition"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200 text-xs font-mono font-medium hover:border-zinc-900 dark:hover:border-zinc-100 hover:text-zinc-950 dark:hover:text-white transition"
                       title="Open problem page in new tab"
                     >
                       <ExternalLink className="w-3 h-3" />
@@ -273,7 +273,7 @@ export const ProblemDetailModal: React.FC<ProblemDetailModalProps> = ({
           {!isLoggingAttempt ? (
             <button
               onClick={() => setIsLoggingAttempt(true)}
-              className="w-full py-2 rounded-none border border-zinc-900 dark:border-zinc-100 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-mono font-bold text-xs shadow-none flex items-center justify-center gap-1.5 transition active:scale-98"
+              className="w-full py-2 rounded-none border border-zinc-900 dark:border-zinc-100 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-mono font-bold text-xs shadow-none flex items-center justify-center gap-1.5 transition active:scale-[0.98]"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Solve Again / Log Revision Session</span>
@@ -379,7 +379,7 @@ export const ProblemDetailModal: React.FC<ProblemDetailModalProps> = ({
               {attempts.map(att => (
                 <div
                   key={att.id}
-                  className="group bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-850 rounded-none p-3 space-y-1.5"
+                  className="group bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 rounded-none p-3 space-y-1.5"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 text-xs">
@@ -406,7 +406,7 @@ export const ProblemDetailModal: React.FC<ProblemDetailModalProps> = ({
                       <button
                         type="button"
                         onClick={() => toggleNotes(att.id)}
-                        className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-mono rounded-none border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-850 transition cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-mono rounded-none border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition cursor-pointer"
                       >
                         <FileText className="w-3 h-3 text-zinc-400" />
                         <span>{expandedNotes[att.id] ? 'Hide Notes' : 'Open Notes'}</span>

@@ -79,7 +79,7 @@ export const AddEntryModal: React.FC<AddEntryModalProps> = ({
   const getFormattedUrl = (url?: string) => {
     if (!url) return '';
     const trimmed = url.trim();
-    if (!trimmed) return '';
+    if (!trimmed || /^(javascript|data|vbscript):/i.test(trimmed)) return '';
     return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
   };
 
@@ -235,7 +235,7 @@ export const AddEntryModal: React.FC<AddEntryModalProps> = ({
                 <Link2 className="w-3.5 h-3.5 text-zinc-400" />
                 <span>Problem Link (LeetCode, Solution, Video)</span>
               </label>
-              {leetcodeUrl.trim() && (
+              {getFormattedUrl(leetcodeUrl) && (
                 <a
                   href={getFormattedUrl(leetcodeUrl)}
                   target="_blank"
@@ -255,7 +255,7 @@ export const AddEntryModal: React.FC<AddEntryModalProps> = ({
                 placeholder="https://leetcode.com/problems/... (or YouTube / docs)"
                 className="flex-1 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-none px-3 py-1.5 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 font-mono"
               />
-              {leetcodeUrl.trim() && (
+              {getFormattedUrl(leetcodeUrl) && (
                 <a
                   href={getFormattedUrl(leetcodeUrl)}
                   target="_blank"
@@ -385,7 +385,7 @@ export const AddEntryModal: React.FC<AddEntryModalProps> = ({
                   className={`py-1 rounded-none text-xs font-mono font-semibold border transition ${
                     difficulty === diff
                       ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 border-zinc-900 dark:border-zinc-100 font-bold'
-                      : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-850'
+                      : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                   }`}
                 >
                   {diff}
@@ -409,7 +409,7 @@ export const AddEntryModal: React.FC<AddEntryModalProps> = ({
                   className={`py-1 rounded-none text-xs font-mono font-bold border transition ${
                     confidence === score
                       ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 border-zinc-900 dark:border-zinc-100'
-                      : 'border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-850'
+                      : 'border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                   }`}
                 >
                   {score}★
@@ -434,7 +434,7 @@ export const AddEntryModal: React.FC<AddEntryModalProps> = ({
           {/* Submit */}
           <button
             type="submit"
-            className="w-full py-2.5 rounded-none border border-zinc-900 dark:border-zinc-100 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-mono font-bold text-xs shadow-none transition active:scale-98"
+            className="w-full py-2.5 rounded-none border border-zinc-900 dark:border-zinc-100 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-mono font-bold text-xs shadow-none transition active:scale-[0.98]"
           >
             {selectedExistingId ? 'Record Revision (+1 Solve)' : 'Save Problem & Solve'}
           </button>

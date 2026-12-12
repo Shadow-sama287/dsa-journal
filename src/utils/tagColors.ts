@@ -3,10 +3,6 @@
  * crisp readable text across both Dark (Obsidian) and Light themes.
  */
 
-interface TagStyle {
-  className: string;
-}
-
 const CATEGORY_STYLES: Record<string, string> = {
   // Array & Hashing
   'array': 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30',
